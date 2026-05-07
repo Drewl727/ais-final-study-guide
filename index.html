@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIS Final Exam — Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --ink: #1A1814;
+  --ink-2: #4A4640;
+  --ink-3: #8A8480;
+  --rule: #E2DED8;
+  --r: #C0392B; --rl: #FAF0EE; --rb: #F0C8C4;
+  --b: #1A5276; --bl: #EAF2F8; --bb: #C0D9EC;
+  --g: #1E6E3A; --gl: #EAF5EE; --gb: #B8DECA;
+  --a: #7D4E1A; --al: #FDF5E8; --ab: #EEDDC0;
+  --p: #4A2C8A; --pl: #F0EBF8; --pb: #D4C3EE;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.6; }
+
+/* NAV */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(26,24,20,0.97); backdrop-filter: blur(8px);
+  padding: 10px 32px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+}
+.nav a {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #A09888; text-decoration: none;
+  padding: 4px 10px; border-radius: 4px; border: 1px solid transparent;
+  transition: all 0.15s; white-space: nowrap;
+}
+.nav a:hover { color: #F7F5F0; border-color: #3A3630; }
+.nav-title { font-family: var(--mono); font-size: 11px; color: #F7F5F0; margin-right: 8px; font-weight: 500; }
+
+/* HEADER */
+.header { background: var(--ink); color: #F7F5F0; padding: 48px 48px 36px; }
+.course-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: #A09888; text-transform: uppercase; margin-bottom: 10px; }
+.header h1 { font-family: var(--serif); font-size: 40px; font-weight: 400; line-height: 1.15; margin-bottom: 8px; }
+.header-sub { font-size: 14px; color: #A09888; margin-bottom: 24px; }
+.point-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.badge { font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 4px; font-family: var(--mono); letter-spacing: 0.04em; }
+.badge-r { background: rgba(192,57,43,0.25); color: #F5A89A; }
+.badge-b { background: rgba(26,82,118,0.25); color: #85C1E9; }
+.badge-g { background: rgba(30,110,58,0.25); color: #82D9A0; }
+.badge-a { background: rgba(125,78,26,0.25); color: #F5CBA7; }
+.badge-p { background: rgba(74,44,138,0.25); color: #C3A9F0; }
+.header-meta { font-size: 11px; color: #A09888; font-family: var(--mono); }
+
+/* CONTAINER */
+.container { max-width: 960px; margin: 0 auto; padding: 40px 32px 100px; }
+.print-bar { display: flex; justify-content: flex-end; margin-bottom: 28px; }
+.print-btn { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 16px; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.print-btn:hover { background: var(--rule); }
+
+/* PRIORITY BAR */
+.priority-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 40px; }
+.pc { border-radius: 8px; padding: 12px 14px; border: 1px solid transparent; }
+.pc .ch { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; margin-bottom: 4px; font-weight: 500; }
+.pc .topic { font-size: 12px; font-weight: 500; margin-bottom: 2px; }
+.pc .pts { font-family: var(--mono); font-size: 11px; font-weight: 600; }
+.pc-r { background: var(--rl); border-color: var(--rb); } .pc-r .ch,.pc-r .pts { color: var(--r); }
+.pc-b { background: var(--bl); border-color: var(--bb); } .pc-b .ch,.pc-b .pts { color: var(--b); }
+.pc-g { background: var(--gl); border-color: var(--gb); } .pc-g .ch,.pc-g .pts { color: var(--g); }
+.pc-a { background: var(--al); border-color: var(--ab); } .pc-a .ch,.pc-a .pts { color: var(--a); }
+.pc-p { background: var(--pl); border-color: var(--pb); } .pc-p .ch,.pc-p .pts { color: var(--p); }
+
+/* CHAPTER */
+.chapter { background: var(--surface); border-radius: 12px; border: 1px solid var(--rule); margin-bottom: 32px; overflow: hidden; }
+.chapter-header { padding: 18px 28px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--rule); }
+.ch-number { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; }
+.chapter-header h2 { font-family: var(--serif); font-size: 22px; font-weight: 400; flex: 1; }
+.ch-pts { font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 4px; }
+.chapter-body { padding: 24px 28px; }
+
+/* THEMES */
+.tr .chapter-header { background: var(--rl); } .tr .ch-number { background: rgba(192,57,43,.12); color: var(--r); } .tr .chapter-header h2 { color: var(--r); } .tr .ch-pts { background: var(--r); color: white; } .tr .ttag { background: rgba(192,57,43,.1); color: var(--r); } .tr .hl { background: var(--rl); border-color: var(--rb); color: var(--r); }
+.tb .chapter-header { background: var(--bl); } .tb .ch-number { background: rgba(26,82,118,.12); color: var(--b); } .tb .chapter-header h2 { color: var(--b); } .tb .ch-pts { background: var(--b); color: white; } .tb .ttag { background: rgba(26,82,118,.1); color: var(--b); } .tb .hl { background: var(--bl); border-color: var(--bb); color: var(--b); }
+.tg .chapter-header { background: var(--gl); } .tg .ch-number { background: rgba(30,110,58,.12); color: var(--g); } .tg .chapter-header h2 { color: var(--g); } .tg .ch-pts { background: var(--g); color: white; } .tg .ttag { background: rgba(30,110,58,.1); color: var(--g); } .tg .hl { background: var(--gl); border-color: var(--gb); color: var(--g); }
+.ta .chapter-header { background: var(--al); } .ta .ch-number { background: rgba(125,78,26,.12); color: var(--a); } .ta .chapter-header h2 { color: var(--a); } .ta .ch-pts { background: var(--a); color: white; } .ta .ttag { background: rgba(125,78,26,.1); color: var(--a); } .ta .hl { background: var(--al); border-color: var(--ab); color: var(--a); }
+.tp .chapter-header { background: var(--pl); } .tp .ch-number { background: rgba(74,44,138,.12); color: var(--p); } .tp .chapter-header h2 { color: var(--p); } .tp .ch-pts { background: var(--p); color: white; } .tp .ttag { background: rgba(74,44,138,.1); color: var(--p); } .tp .hl { background: var(--pl); border-color: var(--pb); color: var(--p); }
+
+/* TOPIC BLOCK */
+.topic-block { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px dashed var(--rule); }
+.topic-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.topic-label { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.ttag { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; }
+.topic-title { font-size: 15px; font-weight: 600; color: var(--ink); }
+.qcount { font-family: var(--mono); font-size: 10px; color: var(--ink-3); margin-left: auto; }
+
+/* HIGHLIGHT BOX */
+.hl { border-radius: 6px; padding: 12px 16px; margin-bottom: 14px; border: 1px solid; font-size: 13px; line-height: 1.6; }
+
+/* EXPLANATION */
+.explain { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; margin-bottom: 14px; }
+.explain strong { color: var(--ink); font-weight: 600; }
+.explain em { font-style: italic; color: var(--ink-3); }
+
+/* DEF GRID */
+.def-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+.def-item { background: var(--bg); border-radius: 6px; padding: 10px 13px; border: 1px solid var(--rule); }
+.def-item .term { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.def-item .def { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+
+/* TEXTBOOK TABLE */
+.tbl-wrap { overflow-x: auto; margin: 12px 0; border-radius: 8px; border: 1px solid var(--rule); }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.tbl th { text-align: left; font-size: 10px; font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); padding: 8px 12px; border-bottom: 1px solid var(--rule); background: var(--bg); }
+.tbl td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--rule); line-height: 1.5; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:hover td { background: #FAFAF8; }
+.tbl-section { background: var(--bg); }
+.tbl-section td { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); padding: 6px 12px; font-weight: 500; }
+.proc { font-weight: 600; font-size: 12.5px; color: var(--ink); }
+.threat-cell { color: var(--ink-2); }
+.ctrl-cell { color: var(--ink-2); }
+ul.inline { padding-left: 14px; }
+ul.inline li { margin-bottom: 3px; }
+
+/* MALWARE GRID */
+.malware-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+.mi { background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 13px; }
+.mi-name { font-size: 12px; font-weight: 600; color: var(--b); font-family: var(--mono); margin-bottom: 4px; }
+.mi-key { font-size: 10px; font-family: var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+.mi-def { font-size: 12px; color: var(--ink-2); line-height: 1.45; }
+.mi-diff { font-size: 11px; color: var(--b); font-weight: 500; margin-top: 4px; padding: 3px 7px; background: var(--bl); border-radius: 3px; display: inline-block; }
+
+/* PRINCIPLES */
+.principles-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+.principle { text-align: center; padding: 10px 6px; border-radius: 6px; background: var(--bg); border: 1px solid var(--rule); font-size: 11px; font-weight: 600; color: var(--ink-2); line-height: 1.3; }
+.principle.found { background: var(--gl); border-color: var(--gb); color: var(--g); }
+
+/* FORMULA */
+.formula-box { background: var(--ink); color: #F7F5F0; border-radius: 8px; padding: 16px 20px; margin: 12px 0; display: flex; align-items: center; gap: 20px; }
+.formula-main { font-size: 22px; font-weight: 500; font-family: var(--mono); flex-shrink: 0; }
+.formula-legend { font-size: 12px; color: #A09888; line-height: 1.8; font-family: var(--mono); }
+
+/* NUMBERED LIST */
+.nlist { counter-reset: item; list-style: none; }
+.nlist li { counter-increment: item; display: flex; gap: 10px; margin-bottom: 10px; font-size: 13.5px; line-height: 1.6; }
+.nlist li::before { content: counter(item); font-family: var(--mono); font-size: 11px; font-weight: 600; background: var(--ink); color: var(--bg); width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+
+/* PILL LIST */
+.pill-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.pill { font-size: 12px; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink-2); font-weight: 500; }
+
+/* EXAMPLE BOX */
+.example-box { background: var(--bg); border-left: 3px solid var(--rule); border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 10px 0; font-size: 13px; color: var(--ink-2); line-height: 1.6; font-style: italic; }
+.example-box strong { font-style: normal; color: var(--ink); }
+
+/* ===================== QUIZ ===================== */
+.quiz-section { margin-top: 48px; }
+.quiz-header { background: var(--ink); color: #F7F5F0; border-radius: 12px 12px 0 0; padding: 24px 28px; }
+.quiz-header h2 { font-family: var(--serif); font-size: 26px; font-weight: 400; margin-bottom: 4px; }
+.quiz-header p { font-size: 13px; color: #A09888; }
+.quiz-body { background: var(--surface); border: 1px solid var(--rule); border-top: none; border-radius: 0 0 12px 12px; padding: 28px; }
+
+.q-block { margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px dashed var(--rule); }
+.q-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.q-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.q-num { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--ink-3); }
+.q-chapter { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; }
+.q-type { font-family: var(--mono); font-size: 10px; color: var(--ink-3); margin-left: auto; }
+.q-text { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 12px; line-height: 1.5; }
+.q-text strong { color: inherit; }
+
+/* MC OPTIONS */
+.options { display: flex; flex-direction: column; gap: 7px; }
+.opt { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); cursor: pointer; font-size: 13px; color: var(--ink-2); transition: all 0.15s; user-select: none; }
+.opt:hover { border-color: #C0BDB8; background: #F0EDE8; }
+.opt .letter { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--ink-3); flex-shrink: 0; margin-top: 1px; }
+.opt.correct { background: var(--gl); border-color: var(--gb); color: var(--g); }
+.opt.correct .letter { color: var(--g); }
+.opt.wrong { background: var(--rl); border-color: var(--rb); color: var(--r); }
+.opt.wrong .letter { color: var(--r); }
+.opt.disabled { cursor: default; pointer-events: none; }
+.opt.reveal { background: var(--gl); border-color: var(--gb); color: var(--g); }
+.opt.reveal .letter { color: var(--g); }
+
+/* FILL IN BLANK */
+.fib-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--ink-2); margin-bottom: 10px; }
+.fib-select { font-family: var(--sans); font-size: 13px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; min-width: 160px; }
+.fib-select:focus { outline: none; border-color: #A09888; }
+.fib-select.correct { background: var(--gl); border-color: var(--gb); color: var(--g); }
+.fib-select.wrong { background: var(--rl); border-color: var(--rb); color: var(--r); }
+
+/* FEEDBACK */
+.feedback { margin-top: 10px; font-size: 12.5px; line-height: 1.6; padding: 10px 14px; border-radius: 6px; display: none; }
+.feedback.show { display: block; }
+.feedback.correct { background: var(--gl); border: 1px solid var(--gb); color: var(--g); }
+.feedback.wrong { background: var(--rl); border: 1px solid var(--rb); color: var(--r); }
+
+/* CHECK BTN */
+.check-btn { margin-top: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 7px 14px; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); color: var(--ink-2); cursor: pointer; transition: background 0.15s; }
+.check-btn:hover { background: var(--bg); }
+.check-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* SCORE */
+.score-bar { background: var(--ink); border-radius: 8px; padding: 20px 24px; margin-bottom: 28px; display: flex; align-items: center; justify-content: space-between; }
+.score-label { font-family: var(--mono); font-size: 11px; color: #A09888; text-transform: uppercase; letter-spacing: 0.08em; }
+.score-num { font-family: var(--mono); font-size: 28px; font-weight: 500; color: #F7F5F0; }
+.score-sub { font-size: 12px; color: #A09888; margin-top: 2px; }
+.reset-btn { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 14px; border: 1px solid #3A3630; border-radius: 4px; background: transparent; color: #A09888; cursor: pointer; }
+.reset-btn:hover { border-color: #6A6460; color: #F7F5F0; }
+
+@media print {
+  .nav, .print-bar, .no-print { display: none !important; }
+  .quiz-section { display: none; }
+  .chapter { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-title">AIS Final</span>
+  <a href="#ch14">Ch.14 Rev. Cycle</a>
+  <a href="#ch9">Ch.9 Security</a>
+  <a href="#ch11">Ch.11 Trust Svcs</a>
+  <a href="#ch15">Ch.15 Exp. Cycle</a>
+  <a href="#ch4">Ch.4 Databases</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<div class="header">
+  <div class="course-label">Accounting Information Systems — Final Exam</div>
+  <h1>Complete Study Guide</h1>
+  <div class="header-sub">Expanded explanations · Textbook tables · Interactive quiz</div>
+  <div class="point-badges">
+    <span class="badge badge-r">Ch.14 Revenue Cycle — 34 pts</span>
+    <span class="badge badge-b">Ch.9 Security — 20 pts</span>
+    <span class="badge badge-g">Ch.11 Trust Services</span>
+    <span class="badge badge-a">Ch.15 Expenditure Cycle</span>
+    <span class="badge badge-p">Ch.4 Databases — 7 pts</span>
+  </div>
+  <div class="header-meta">Drew Lewis · Bryant University · Spring 2026 · Format: MC + Fill-in-the-blank</div>
+</div>
+
+<div class="container">
+
+  <div class="print-bar no-print">
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="priority-bar">
+    <div class="pc pc-r"><div class="ch">Ch. 14</div><div class="topic">Revenue Cycle</div><div class="pts">34 pts</div></div>
+    <div class="pc pc-b"><div class="ch">Ch. 9</div><div class="topic">Security Threats</div><div class="pts">20 pts</div></div>
+    <div class="pc pc-g"><div class="ch">Ch. 11</div><div class="topic">Trust Services</div><div class="pts">~15 pts</div></div>
+    <div class="pc pc-a"><div class="ch">Ch. 15</div><div class="topic">Expenditure Cycle</div><div class="pts">medium</div></div>
+    <div class="pc pc-p"><div class="ch">Ch. 4</div><div class="topic">Databases</div><div class="pts">7 pts</div></div>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- CHAPTER 14 -->
+  <!-- ============================================================ -->
+  <div class="chapter tr" id="ch14">
+    <div class="chapter-header">
+      <span class="ch-number">Ch. 14</span>
+      <h2>Revenue Cycle</h2>
+      <span class="ch-pts">34 pts — highest priority</span>
+    </div>
+    <div class="chapter-body">
+
+      <div class="hl">
+        <strong>Table 14-1 is explicitly flagged by your professor.</strong> The drop-down word bank will almost certainly pull threat and control terms directly from this table. Know the specific control that matches each specific threat — not just generally.
+      </div>
+
+      <!-- Overview -->
+      <div class="topic-block">
+        <div class="topic-label"><span class="ttag">Overview</span><span class="topic-title">What is the Revenue Cycle?</span></div>
+        <p class="explain">The revenue cycle is the set of business activities and information processing operations associated with providing goods and services to customers and collecting cash. It's essentially the entire "sell stuff and get paid" process broken into four sub-processes. Every sub-process has its own documents, threats, and controls — and the exam tests each one separately.</p>
+        <p class="explain">Think of it as a chain: you take an <strong>order</strong> → you <strong>ship</strong> the goods → you <strong>bill</strong> the customer → you <strong>collect</strong> the cash. A breakdown at any link creates financial loss, fraud exposure, or audit risk.</p>
+      </div>
+
+      <!-- TABLE 14-1 -->
+      <div class="topic-block">
+        <div class="topic-label"><span class="ttag">Table 14-1</span><span class="topic-title">Revenue Cycle — Threats &amp; Controls (Full Textbook Table)</span><span class="qcount">~7 questions</span></div>
+
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th style="width:18%">Activity / Process</th><th style="width:20%">Threat</th><th style="width:32%">Exposure / Risk</th><th style="width:30%">Control</th></tr>
+            </thead>
+            <tbody>
+              <tr class="tbl-section"><td colspan="4">General Issues — Apply Across All Revenue Cycle Processes</td></tr>
+              <tr><td class="proc">All processes</td><td class="threat-cell">Inaccurate or invalid master data</td><td>Errors in billing, shipping wrong items, collecting wrong amounts</td><td class="ctrl-cell">Data input controls; access controls on master data; regular data audits</td></tr>
+              <tr><td class="proc">All processes</td><td class="threat-cell">Unauthorized disclosure of sensitive customer data</td><td>Privacy violations, regulatory penalties, reputational damage</td><td class="ctrl-cell">Access controls; encryption; need-to-know data policies</td></tr>
+              <tr><td class="proc">All processes</td><td class="threat-cell">Loss or destruction of data</td><td>Inability to bill, ship, or collect; operational shutdown</td><td class="ctrl-cell">Backups; disaster recovery plan; redundant systems</td></tr>
+              <tr class="tbl-section"><td colspan="4">Sales Order Entry</td></tr>
+              <tr><td class="proc">Sales Order</td><td class="threat-cell">Incomplete or inaccurate sales orders</td><td>Shipping wrong items or quantities; billing disputes</td><td class="ctrl-cell">Data entry controls; required fields; edit checks on order form</td></tr>
+              <tr><td class="proc">Sales Order</td><td class="threat-cell">Invalid orders (unauthorized or fraudulent customers)</td><td>Selling to fake or blacklisted customers; delivery to wrong address</td><td class="ctrl-cell">Customer authentication; approved customer list; digital signatures</td></tr>
+              <tr><td class="proc">Sales Order</td><td class="threat-cell">Uncollectible accounts (bad credit)</td><td>Revenue recognized but never collected; bad debt expense</td><td class="ctrl-cell">Credit approval process; credit limit checks before order acceptance; review AR aging</td></tr>
+              <tr><td class="proc">Sales Order</td><td class="threat-cell">Stockouts or excess inventory</td><td>Can't fulfill orders (lost sales) or overstock ties up cash</td><td class="ctrl-cell">Perpetual inventory system; inventory availability check during order entry; reorder points</td></tr>
+              <tr class="tbl-section"><td colspan="4">Shipping</td></tr>
+              <tr><td class="proc">Shipping</td><td class="threat-cell">Shipping errors — wrong item, wrong qty, wrong address</td><td>Customer dissatisfaction, returns, re-shipping costs</td><td class="ctrl-cell">Packing slip must match approved sales order; barcode scanning; reconcile pick list to ship</td></tr>
+              <tr><td class="proc">Shipping</td><td class="threat-cell">Theft of inventory</td><td>Shrinkage, unrecorded losses, fraudulent shipments</td><td class="ctrl-cell">Segregation of duties (separate warehouse from shipping); periodic physical inventory; locked facilities</td></tr>
+              <tr><td class="proc">Shipping</td><td class="threat-cell">Shipping goods without a valid sales order</td><td>Revenue without a contract; goods delivered with no billing trail</td><td class="ctrl-cell">System requires approved SO before any shipment can be processed; shipping dept cannot create own orders</td></tr>
+              <tr class="tbl-section"><td colspan="4">Billing and Accounts Receivable</td></tr>
+              <tr><td class="proc">Billing</td><td class="threat-cell">Failure to bill customers</td><td>Revenue leak — goods are shipped but never invoiced</td><td class="ctrl-cell">Match shipping document to sales order; system-generated invoices upon shipment confirmation</td></tr>
+              <tr><td class="proc">Billing</td><td class="threat-cell">Billing errors — wrong price, wrong quantity</td><td>Under-billing loses revenue; over-billing creates disputes and returns</td><td class="ctrl-cell">Use pre-approved price lists; system validates price against price master; invoice review before sending</td></tr>
+              <tr><td class="proc">Billing</td><td class="threat-cell">Posting errors in accounts receivable</td><td>Customer balances are wrong; collection efforts misdirected</td><td class="ctrl-cell">Batch totals; reconciliation of AR subsidiary ledger to general ledger; monthly customer statements</td></tr>
+              <tr class="tbl-section"><td colspan="4">Cash Collections</td></tr>
+              <tr><td class="proc">Cash Collections</td><td class="threat-cell">Theft of cash</td><td>Direct financial loss; understated cash; AR never cleared</td><td class="ctrl-cell">Lockbox system; immediate deposit; two-person cash handling; daily reconciliation of deposits to remittances</td></tr>
+              <tr><td class="proc">Cash Collections</td><td class="threat-cell">Lapping</td><td>Employee steals payment A, covers with payment B — fraud is hidden until someone looks closely</td><td class="ctrl-cell">Separate cash handling from AR recording (segregation of duties); surprise audits; lockbox removes employee from cash flow entirely</td></tr>
+              <tr><td class="proc">Cash Collections</td><td class="threat-cell">Cash flow problems</td><td>Slow collections hurt liquidity even when sales are strong</td><td class="ctrl-cell">Timely billing; AR aging reports; collection follow-up procedures; early payment discounts</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Deep Dives -->
+      <div class="topic-block">
+        <div class="topic-label"><span class="ttag">Deep Dive</span><span class="topic-title">Lapping — How it Works</span></div>
+        <p class="explain">Lapping is an AR fraud scheme. Here's the sequence: <strong>Day 1</strong> — Customer A sends in $500. Employee steals it instead of recording it. <strong>Day 2</strong> — Customer B sends in $600. Employee posts $500 of it to Customer A's account to cover the theft, pockets the remaining $100. <strong>Day 3</strong> — Customer C sends in $400. Employee applies $600 to Customer B's account. The fraud <em>perpetuates itself forward</em> — it only unravels when there's a surprise audit or the employee leaves.</p>
+        <div class="example-box"><strong>Key controls:</strong> Lockbox (bank receives payments directly — employee never touches cash). Separate the person posting AR from the person handling remittances. Surprise AR confirmations where customers are contacted directly to verify their balances.</div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-label"><span class="ttag">Deep Dive</span><span class="topic-title">Documents in the Revenue Cycle</span></div>
+        <div class="def-grid">
+          <div class="def-item"><div class="term">Customer Purchase Order</div><div class="def">Document from the customer expressing intent to buy. Triggers the entire revenue cycle. Not created internally.</div></div>
+          <div class="def-item"><div class="term">Sales Order</div><div class="def">Internal document created by the company in response to the customer PO. Authorizes the transaction to proceed.</div></div>
+          <div class="def-item"><div class="term">Picking List</div><div class="def">Tells warehouse which items to pull from shelves for a given order.</div></div>
+          <div class="def-item"><div class="term">Packing Slip</div><div class="def">Goes in the box with the shipment. Must match the sales order — used to reconcile at shipping.</div></div>
+          <div class="def-item"><div class="term">Bill of Lading</div><div class="def">Contract with the carrier. Transfers legal title of goods. Proof that shipment occurred.</div></div>
+          <div class="def-item"><div class="term">Sales Invoice</div><div class="def">Sent to customer requesting payment. Triggers the AR balance.</div></div>
+          <div class="def-item"><div class="term">Remittance Advice</div><div class="def">Sent back by the customer with their payment indicating which invoices are being paid.</div></div>
+          <div class="def-item"><div class="term">Credit Memo</div><div class="def">Issued for returns or billing errors. Reduces the customer's AR balance.</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- CHAPTER 9 -->
+  <!-- ============================================================ -->
+  <div class="chapter tb" id="ch9">
+    <div class="chapter-header">
+      <span class="ch-number">Ch. 9</span>
+      <h2>Computer Security — Attacks, Social Engineering &amp; Malware</h2>
+      <span class="ch-pts">20 pts</span>
+    </div>
+    <div class="chapter-body">
+
+      <div class="topic-block">
+        <div class="topic-label"><span class="ttag">Topic 1</span><span class="topic-title">Computer Attack vs. Abuse</span><span class="qcount">3 questions</span></div>
+        <p class="explain">The distinction here is about <strong>authorization boundaries</strong>. An attack originates from someone with no authorized access trying to break in. Abuse originates from someone who already has authorized access but misuses it. Both result in harm, but the control responses are different.</p>
+        <div class="def-grid">
+          <div class="def-item">
+            <div class="term">Computer Attack</div>
+            <div class="def">Intentional unauthorized act against a system. The perpetrator has <strong>no legitimate access</strong>. Examples: hacking, denial-of-service (DoS/DDoS), SQL injection, brute-force password cracking, man-in-the-middle attacks.</div>
+          </div>
+          <div class="def-item">
+            <div class="term">Computer Abuse</div>
+            <div class="def">Misuse of <strong>authorized access</strong>. The perpetrator is a legitimate user who goes beyond what's permitted. Examples: employee stealing customer data, insider trading using company systems, unauthorized browsing of HR files.</div>
+          </div>
+        </div>
+        <div class="example-box"><strong>Exam tip:</strong> If the question involves a hacker, outside actor, or someone breaking IN — it's an attack. If it involves an employee, insider, or authorized user doing something wrong — it's abuse.</div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-label"><span class="ttag">Topic 2</span><span class="topic-title">Social Engineering</span><span class="qcount">1 question</span></div>
+        <p class="explain">Social engineering exploits <strong>human psychology</strong> rather than technical vulnerabilities. The attacker creates a situation where a person <em>wants</em> to hand over access or information. It's far easier to trick a human than to crack a properly configured firewall, which is why these attacks are so prevalent and effective.</p>
+        <p class="explain">The key distinction in the exam question: social engineering can achieve both <strong>physical access</strong> (getting into a building) and <strong>logical access</strong> (getting into a system). These are two separate but equally valid outcomes.</p>
+        <div class="def-grid">
+          <div class="def-item"><div class="term">Phishing</div><div class="def">Mass emails impersonating a legitimate entity (bank, IT dept) to trick users into clicking malicious links or entering credentials on a fake site.</div></div>
+          <div class="def-item"><div class="term">Spear Phishing</div><div class="def">Targeted phishing using personal info about the specific victim to make the message more convincing. Much higher success rate than generic phishing.</div></div>
+          <div class="def-item"><div class="term">Pretexting</div><div class="def">Creating a fabricated scenario to manipulate someone. Example: posing as an IT support tech to get a user's password. The "pretext" is the fake story.</div></div>
+          <div class="def-item"><div class="term">Tailgating / Piggybacking</div><div class="def">Physically following an authorized person through a secured door without badging in. Common in office buildings. Achieves physical access.</div></div>
+          <div class="def-item"><div class="term">Vishing</div><div class="def">Voice phishing — using phone calls to extract credentials, PINs, or personal info. Often impersonates a bank fraud department.</div></div>
+          <div class="def-item"><div class="term">Baiting</div><div class="def">Leaving infected USB drives or media in public places (parking lot, lobby) hoping a curious employee picks it up and plugs it in, installing malware automatically.</div></div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-label"><span class="ttag">Topic 3</span><span class="topic-title">Types of Malware</span><span class="qcount">multi-part, 3 questions</span></div>
+        <p class="explain">The exam will likely describe a scenario and ask you to name the malware type, or give you the name and ask you to identify the behavior. Focus on the <strong>single differentiating characteristic</strong> for each type — that's what scenario questions test.</p>
+        <div class="malware-grid">
+          <div class="mi">
+            <div class="mi-name">Virus</div>
+            <div class="mi-key">Key differentiator</div>
+            <div class="mi-def">Attaches itself to a legitimate file. Spreads only when that infected file is opened, shared, or executed. Needs a host file to travel.</div>
+            <div class="mi-diff">Needs a host file to spread</div>
+          </div>
+          <div class="mi">
+            <div class="mi-name">Worm</div>
+            <div class="mi-key">Key differentiator</div>
+            <div class="mi-def">Self-replicates and spreads across networks entirely on its own. Does NOT need a host file. Can bring down entire networks through bandwidth consumption alone.</div>
+            <div class="mi-diff">No host file needed — spreads alone</div>
+          </div>
+          <div class="mi">
+            <div class="mi-name">Trojan Horse</div>
+            <div class="mi-key">Key differentiator</div>
+            <div class="mi-def">Disguises itself as legitimate, useful software. Once installed, executes malicious code in the background. Users download it willingly — it doesn't spread on its own.</div>
+            <div class="mi-diff">Looks legitimate; doesn't self-replicate</div>
+          </div>
+          <div class="mi">
+            <div class="mi-name">Ransomware</div>
+            <div class="mi-key">Key differentiator</div>
+            <div class="mi-def">Encrypts the victim's files, making them inaccessible. Attacker demands a ransom payment (usually crypto) in exchange for the decryption key. May also threaten to publish data.</div>
+            <div class="mi-diff">Encrypts files + demands payment</div>
+          </div>
+          <div class="mi">
+            <div class="mi-name">Spyware</div>
+            <div class="mi-key">Key differentiator</div>
+            <div class="mi-def">Secretly monitors user activity — browsing habits, login credentials, financial data — and transmits it to a remote attacker without the user's knowledge.</div>
+            <div class="mi-diff">Silent data collection</div>
+          </div>
+          <div class="mi">
+            <div class="mi-name">Keylogger</div>
+            <div class="mi-key">Key differentiator</div>
+            <div class="mi-def">Records every keystroke typed on the keyboard. Specifically designed to capture usernames, passwords, credit card numbers, and any other text entered. A subset of spyware.</div>
+            <div class="mi-diff">Records keystrokes to steal credentials</div>
+          </div>
+          <div class="mi">
+            <div class="mi-name">Botnet</div>
+            <div class="mi-key">Key differentiator</div>
+            <div class="mi-def">A network of many infected machines ("bots" or "zombies") controlled remotely by an attacker ("bot herder"). Used for DDoS attacks, spam campaigns, and credential stuffing. Each bot owner may not know they're infected.</div>
+            <div class="mi-diff">Remotely controlled network of infected machines</div>
+          </div>
+          <div class="mi">
+            <div class="mi-name">Rootkit</div>
+            <div class="mi-key">Key differentiator</div>
+            <div class="mi-def">Conceals the presence of malware on a system, often at the OS or firmware level. Gives an attacker persistent, hidden access. Very difficult to detect and remove.</div>
+            <div class="mi-diff">Hides presence of other malware</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- CHAPTER 11 -->
+  <!-- ============================================================ -->
+  <div class="chapter tg" id="ch11">
+    <div class="chapter-header">
+      <span class="ch-number">Ch. 11</span>
+      <h2>Trust Services Framework &amp; Information Security</h2>
+      <span class="ch-pts">~15 pts</span>
+    </div>
+    <div class="chapter-body">
+
+      <div class="topic-block">
+        <div class="topic-label"><span class="ttag">Topic 1</span><span class="topic-title">Five Trust Services Criteria (Principles)</span><span class="qcount">5 questions</span></div>
+        <p class="explain">The Trust Services Framework (TSF) is a framework used by auditors and accountants to evaluate whether an information system is reliable. Think of it as a checklist for what a trustworthy system must do. There are five principles, but they are <strong>not equal</strong> — Security is the foundation. If security fails, you cannot achieve any of the other four.</p>
+        <div class="principles-row">
+          <div class="principle found">Security<br><span style="font-weight:400;font-size:10px">Foundation</span></div>
+          <div class="principle">Availability</div>
+          <div class="principle">Processing Integrity</div>
+          <div class="principle">Confidentiality</div>
+          <div class="principle">Privacy</div>
+        </div>
+        <div class="def-grid">
+          <div class="def-item"><div class="term">Security</div><div class="def">The system is protected against unauthorized access — both physical access (to hardware) and logical access (to data and software). This is the foundation because without it, availability, integrity, confidentiality, and privacy cannot be guaranteed.</div></div>
+          <div class="def-item"><div class="term">Availability</div><div class="def">The system is available for operation and use when committed or agreed to. This covers uptime, disaster recovery, backups, and redundancy. A system that's down can't process transactions.</div></div>
+          <div class="def-item"><div class="term">Processing Integrity</div><div class="def">System processing is complete, valid, accurate, timely, and authorized. The right data flows through the right processes and produces correct outputs. No corruption, truncation, or unauthorized modification mid-process.</div></div>
+          <div class="def-item"><div class="term">Confidentiality</div><div class="def">Information designated as confidential is protected from unauthorized disclosure. Applies to business information — trade secrets, pricing strategies, M&amp;A plans. Distinct from Privacy.</div></div>
+          <div class="def-item"><div class="term">Privacy</div><div class="def">Personal information is collected, used, retained, and disclosed in accordance with the entity's privacy notice and applicable law. Applies to personal data about individuals. The distinction from Confidentiality: Privacy = personal info, Confidentiality = business info.</div></div>
+        </div>
+        <div class="example-box"><strong>Confidentiality vs. Privacy — the most commonly tested distinction:</strong> If a company's trade secrets or financial projections are leaked, that's a <strong>Confidentiality</strong> failure. If customer SSNs or medical records are leaked, that's a <strong>Privacy</strong> failure.</div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-label"><span class="ttag">Topic 2</span><span class="topic-title">Three Fundamentals of Information Security</span><span class="qcount">couple questions</span></div>
+        <ol class="nlist">
+          <li><div><strong>Security is a management problem, not just a technology problem.</strong> You can't buy your way to security by just installing firewalls and antivirus. Management must set policy, allocate resources, train employees, and own the risk. Technology is a tool, not the solution.</div></li>
+          <li><div><strong>People and behavior are the weakest link in any security system.</strong> Social engineering, weak passwords, clicking phishing links, tailgating — the most sophisticated technical defenses can be bypassed by one careless or malicious employee. This is why security awareness training matters as much as firewalls.</div></li>
+          <li><div><strong>The Time-Based Model: P &gt; D + R</strong> — An organization's security posture is adequate as long as the time it takes an attacker to penetrate protection is greater than the time needed to detect and respond to the breach.</div></li>
+        </ol>
+        <div class="formula-box">
+          <div class="formula-main">P &gt; D + R</div>
+          <div class="formula-legend">
+            P = Penetration time (how long it takes attacker to break through)<br>
+            D = Detection time (how long until the breach is discovered)<br>
+            R = Response time (how long to contain and recover)<br>
+            <br>
+            Goal: D + R must complete before P expires
+          </div>
+        </div>
+        <div class="example-box"><strong>Practical example:</strong> If your firewall takes 10 minutes to break through (P = 10 min), but it takes your team 8 hours to detect and 4 hours to respond (D + R = 12 hours), your security posture is inadequate. The model tells you where to invest — either harden protection to increase P, or improve monitoring and incident response to decrease D + R.</div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- CHAPTER 15 -->
+  <!-- ============================================================ -->
+  <div class="chapter ta" id="ch15">
+    <div class="chapter-header">
+      <span class="ch-number">Ch. 15</span>
+      <h2>Expenditure Cycle</h2>
+      <span class="ch-pts">medium priority</span>
+    </div>
+    <div class="chapter-body">
+
+      <div class="hl">
+        <strong>Table 15-2 is explicitly flagged.</strong> The expenditure cycle is the mirror of the revenue cycle — instead of selling and collecting, you're buying and paying. The Three-Way Match is the single most important control concept in this chapter.
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-label"><span class="ttag">Overview</span><span class="topic-title">What is the Expenditure Cycle?</span></div>
+        <p class="explain">The expenditure cycle covers everything related to acquiring goods and services from suppliers and paying for them. The four key processes are: <strong>Ordering → Receiving → Approving the Invoice → Disbursing Cash</strong>. The biggest risk throughout is paying for things you didn't get, paying fraudulent vendors, or having insiders manipulate the process for personal gain.</p>
+        <p class="explain">The <strong>Three-Way Match</strong> is the core control: before any payment is approved, the accounts payable department must confirm that (1) a valid Purchase Order exists, (2) a receiving report confirms goods were actually received, and (3) the supplier's invoice matches both. If all three align, payment proceeds.</p>
+      </div>
+
+      <!-- TABLE 15-2 -->
+      <div class="topic-block">
+        <div class="topic-label"><span class="ttag">Table 15-2</span><span class="topic-title">Expenditure Cycle — Threats &amp; Controls (Full Textbook Table)</span></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th style="width:18%">Activity / Process</th><th style="width:20%">Threat</th><th style="width:30%">Exposure / Risk</th><th style="width:32%">Control</th></tr>
+            </thead>
+            <tbody>
+              <tr class="tbl-section"><td colspan="4">General Issues — Apply Across All Expenditure Cycle Processes</td></tr>
+              <tr><td class="proc">All processes</td><td class="threat-cell">Inaccurate or invalid vendor master data</td><td>Payments to wrong vendors; duplicate vendor entries; fictitious vendor fraud</td><td class="ctrl-cell">Strict controls on creating/modifying vendor master; dual authorization for new vendors; periodic vendor list review</td></tr>
+              <tr><td class="proc">All processes</td><td class="threat-cell">Unauthorized disclosure of sensitive information</td><td>Competitors learn purchasing prices/strategy; vendor data exposed</td><td class="ctrl-cell">Access controls; encryption; need-to-know policies</td></tr>
+              <tr class="tbl-section"><td colspan="4">Ordering (Purchasing)</td></tr>
+              <tr><td class="proc">Ordering</td><td class="threat-cell">Purchasing goods at inflated prices</td><td>Increased costs; kickback schemes where buyers take bribes from vendors</td><td class="ctrl-cell">Competitive bidding requirements; approved vendor list; separation of purchasing from receiving and AP</td></tr>
+              <tr><td class="proc">Ordering</td><td class="threat-cell">Purchasing from unauthorized or substandard vendors</td><td>Poor quality goods; regulatory violations; supply chain risk</td><td class="ctrl-cell">Approved vendor list; vendor certification and evaluation process</td></tr>
+              <tr><td class="proc">Ordering</td><td class="threat-cell">Purchasing unnecessary or excessive items</td><td>Wasted funds; bloated inventory; budget overruns</td><td class="ctrl-cell">Purchase requisition system; budget controls; management approval for orders over threshold</td></tr>
+              <tr><td class="proc">Ordering</td><td class="threat-cell">Kickbacks from vendors</td><td>Buyers receive personal benefits in exchange for directing business; inflated prices paid by company</td><td class="ctrl-cell">Ethics policy; mandatory job rotation; audits of purchasing patterns; anonymous tip line</td></tr>
+              <tr class="tbl-section"><td colspan="4">Receiving</td></tr>
+              <tr><td class="proc">Receiving</td><td class="threat-cell">Accepting damaged, defective, or incorrect goods</td><td>Paying for goods that can't be used; production delays; customer order failures</td><td class="ctrl-cell">Inspect all goods on receipt; blind receiving report (qty field blank); compare to purchase order</td></tr>
+              <tr><td class="proc">Receiving</td><td class="threat-cell">Theft of inventory at receiving dock</td><td>Shrinkage; inventory records don't match physical; financial loss</td><td class="ctrl-cell">Segregation of duties; security cameras; physical access controls; reconcile receiving reports to inventory records</td></tr>
+              <tr><td class="proc">Receiving</td><td class="threat-cell">Receiving goods without a valid purchase order</td><td>Unplanned spending; goods received that weren't budgeted or authorized</td><td class="ctrl-cell">System requires a valid PO number before any receiving transaction can be recorded</td></tr>
+              <tr class="tbl-section"><td colspan="4">Approving Supplier Invoices (Accounts Payable)</td></tr>
+              <tr><td class="proc">AP / Invoice</td><td class="threat-cell">Paying for goods or services not received</td><td>Direct financial loss; vendor fraud; fictitious billing schemes</td><td class="ctrl-cell"><strong>Three-way match:</strong> PO + receiving report + invoice must all align before payment approved</td></tr>
+              <tr><td class="proc">AP / Invoice</td><td class="threat-cell">Duplicate invoice payments</td><td>Overpaying vendors; cash drain; difficult to recover</td><td class="ctrl-cell">System flags duplicate invoice numbers; match by vendor + invoice # + amount; cancel vouchers after payment</td></tr>
+              <tr><td class="proc">AP / Invoice</td><td class="threat-cell">Errors in vendor invoices</td><td>Paying incorrect amounts; overcharges; pricing errors</td><td class="ctrl-cell">Verify invoice prices against PO; verify quantities against receiving report; system-calculated totals</td></tr>
+              <tr class="tbl-section"><td colspan="4">Cash Disbursements</td></tr>
+              <tr><td class="proc">Cash Disbursements</td><td class="threat-cell">Payments to fictitious (fraudulent) vendors</td><td>Direct cash theft; often set up by insiders creating fake vendor accounts</td><td class="ctrl-cell">Strict vendor master controls; dual authorization; periodic audit of new vendors; positive pay with bank</td></tr>
+              <tr><td class="proc">Cash Disbursements</td><td class="threat-cell">Duplicate check payments</td><td>Double-paying the same invoice; cash loss</td><td class="ctrl-cell">Cancel vouchers immediately after payment; system prevents payment of already-paid vouchers; bank reconciliation</td></tr>
+              <tr><td class="proc">Cash Disbursements</td><td class="threat-cell">Check tampering or theft</td><td>Altered check amounts; forged signatures; stolen checks cashed</td><td class="ctrl-cell">Dual signature requirements; check stock secured; positive pay; electronic payments (EFT) preferred</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-label"><span class="ttag">Deep Dive</span><span class="topic-title">The Three-Way Match &amp; Blind Receiving Report</span></div>
+        <p class="explain">The <strong>three-way match</strong> is the most important control in the entire expenditure cycle. Before AP approves any payment, they pull three documents and compare them: the original Purchase Order (what we agreed to buy and at what price), the Receiving Report (what we actually got), and the Supplier Invoice (what the vendor is claiming we owe). If all three agree, payment is approved. If they don't match, the discrepancy must be investigated before payment proceeds.</p>
+        <p class="explain">The <strong>blind receiving report</strong> supports this system. When the receiving clerk gets a delivery, they're given a receiving report form that has the item descriptions but <em>intentionally omits the quantities</em>. The clerk must physically count what arrived and write in the actual count. This prevents rubber-stamping — if the quantity was pre-filled from the PO, a lazy or corrupt clerk could just confirm it without actually counting, allowing short shipments or substitutions to go undetected.</p>
+        <div class="example-box"><strong>Remember:</strong> "Blind" doesn't mean the receiver can't see — it means the <em>quantity field</em> is blinded/hidden so the clerk can't be influenced by what was ordered when counting what arrived.</div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- CHAPTER 4 -->
+  <!-- ============================================================ -->
+  <div class="chapter tp" id="ch4">
+    <div class="chapter-header">
+      <span class="ch-number">Ch. 4</span>
+      <h2>Databases</h2>
+      <span class="ch-pts">7 pts</span>
+    </div>
+    <div class="chapter-body">
+
+      <div class="topic-block">
+        <div class="topic-label"><span class="ttag">Topic 1</span><span class="topic-title">Databases vs. File-Based Legacy Systems</span><span class="qcount">1 question</span></div>
+        <p class="explain">Legacy file-based systems were the original approach: each department had its own data files, and when the same information (like a customer's address) existed in multiple departments, it was stored separately in each file. This created serious problems. When the address changed, it had to be updated in every system manually — and if one was missed, you had inconsistent data across the organization.</p>
+        <p class="explain">A database system solves this with a <strong>single centralized repository</strong>. Every department accesses the same customer record. Update it once and it's updated everywhere. The DBMS manages all access, enforces rules, and prevents the kinds of duplication and inconsistency that plagued legacy systems.</p>
+        <div class="def-grid">
+          <div class="def-item"><div class="term">Legacy File-Based Problems</div><div class="def">Data redundancy (same data stored multiple places), data inconsistency (copies get out of sync), program-data dependence (programs know the file format, so changing the format breaks programs), difficult to share data across departments.</div></div>
+          <div class="def-item"><div class="term">Database Advantages</div><div class="def">Eliminates redundancy, ensures consistency, data independence (programs don't know the storage format), easy cross-departmental querying, access controls, data integrity enforcement.</div></div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-label"><span class="ttag">Topic 2</span><span class="topic-title">Key Database Concepts</span><span class="qcount">1 question</span></div>
+        <div class="def-grid">
+          <div class="def-item"><div class="term">Logical View</div><div class="def">How users and applications see the data. A salesperson might see customer names and order totals — they don't see (or need to see) how that data is physically stored or structured internally.</div></div>
+          <div class="def-item"><div class="term">Physical View</div><div class="def">How data is actually stored on physical media — file formats, indexes, storage blocks. Only database administrators typically deal with this layer.</div></div>
+          <div class="def-item"><div class="term">Schema</div><div class="def">The structural blueprint of the entire database. Defines what tables exist, what columns each table has, what data types are allowed, and how tables relate to each other.</div></div>
+          <div class="def-item"><div class="term">Data Dictionary</div><div class="def">A catalog of every element in the database. For each field it stores: name, data type (text, integer, date), length, valid values, relationships to other fields, and who can access it.</div></div>
+          <div class="def-item"><div class="term">DBMS</div><div class="def">Database Management System — the software layer that sits between the database and the users/applications. It handles all data requests, enforces access controls, and maintains integrity. Examples: Oracle, Microsoft SQL Server, MySQL, PostgreSQL.</div></div>
+          <div class="def-item"><div class="term">DBA</div><div class="def">Database Administrator — the person responsible for the DBMS. Handles schema design, performance tuning, user access rights, backups, and security. Critical audit role — the DBA has access to everything.</div></div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-label"><span class="ttag">Topic 3</span><span class="topic-title">Relational Databases + SQL</span><span class="qcount">2 questions</span></div>
+        <p class="explain">A relational database organizes data into <strong>tables</strong> (also called relations). Each table represents one type of entity — like Customers, Orders, or Products. Tables are linked to each other through keys, allowing you to pull related data from multiple tables with a single query. This is what makes relational databases so powerful compared to flat files.</p>
+        <div class="def-grid">
+          <div class="def-item"><div class="term">Table (Relation)</div><div class="def">Represents one entity type. All rows in a table describe the same kind of thing (e.g., all rows in the Customers table describe individual customers).</div></div>
+          <div class="def-item"><div class="term">Row (Tuple / Record)</div><div class="def">One instance of the entity — one specific customer, one specific order. Each row is unique within the table.</div></div>
+          <div class="def-item"><div class="term">Column (Attribute / Field)</div><div class="def">One characteristic of the entity — customer name, phone number, email. Every row in the table has the same columns.</div></div>
+          <div class="def-item"><div class="term">Primary Key</div><div class="def">A column (or combination) that uniquely identifies each row. Cannot be null, cannot be duplicated. Often a system-generated ID number (CustomerID, OrderID).</div></div>
+          <div class="def-item"><div class="term">Foreign Key</div><div class="def">A column in one table that contains the primary key of another table. This is how relationships are created. Orders table has a CustomerID foreign key that links each order back to the Customers table.</div></div>
+          <div class="def-item"><div class="term">Normalization</div><div class="def">The process of designing tables to eliminate redundancy and dependency. A well-normalized database stores each fact in exactly one place. Reduces update anomalies and inconsistencies.</div></div>
+        </div>
+        <div class="topic-label" style="margin-top:14px;"><span class="ttag">SQL</span><span class="topic-title">Structured Query Language Basics</span></div>
+        <p class="explain">SQL is the standard language for querying and manipulating relational databases. For this exam, you need to know what each clause does, not how to write complex queries.</p>
+        <div class="pill-list">
+          <span class="pill">SELECT — choose which columns to display</span>
+          <span class="pill">FROM — specify which table to pull from</span>
+          <span class="pill">WHERE — filter rows by a condition</span>
+          <span class="pill">JOIN — combine data from two or more tables</span>
+          <span class="pill">ORDER BY — sort the results</span>
+          <span class="pill">GROUP BY — aggregate data into groups</span>
+        </div>
+        <div class="example-box"><strong>Visual alternative — QBE (Query-by-Example):</strong> A graphical interface where users fill in a form-style grid to build queries without writing SQL. The system translates the visual input into SQL behind the scenes. Used in tools like Microsoft Access.</div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- QUIZ -->
+  <!-- ============================================================ -->
+  <div class="quiz-section" id="quiz">
+    <div class="quiz-header">
+      <h2>Practice Quiz</h2>
+      <p>25 questions — multiple choice and fill-in-the-blank matching exam format. Click an option or select from the dropdown, then check your answer.</p>
+    </div>
+    <div class="quiz-body">
+
+      <div class="score-bar">
+        <div>
+          <div class="score-label">Score</div>
+          <div class="score-num" id="score-display">0 / 25</div>
+          <div class="score-sub" id="score-pct">Answer questions to see your score</div>
+        </div>
+        <button class="reset-btn" onclick="resetQuiz()">Reset Quiz</button>
+      </div>
+
+      <!-- Q1 -->
+      <div class="q-block" id="q1">
+        <div class="q-meta"><span class="q-num">Q1</span><span class="q-chapter ttag tr">Ch. 14</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">An employee in accounts receivable steals a customer's $500 payment and then covers it up by posting a later customer's payment to the first account. This is an example of:</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q1','A')"><span class="letter">A</span>Skimming</div>
+          <div class="opt" onclick="answerMC(this,'q1','B')"><span class="letter">B</span>Lapping</div>
+          <div class="opt" onclick="answerMC(this,'q1','C')"><span class="letter">C</span>Kiting</div>
+          <div class="opt" onclick="answerMC(this,'q1','D')"><span class="letter">D</span>Tailgating</div>
+        </div>
+        <div class="feedback" id="fb-q1"></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="q-block" id="q2">
+        <div class="q-meta"><span class="q-num">Q2</span><span class="q-chapter ttag tr">Ch. 14</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">Which control is MOST effective at preventing lapping?</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q2','A')"><span class="letter">A</span>Conducting credit checks before accepting sales orders</div>
+          <div class="opt" onclick="answerMC(this,'q2','B')"><span class="letter">B</span>Using a lockbox and separating cash handling from AR recording</div>
+          <div class="opt" onclick="answerMC(this,'q2','C')"><span class="letter">C</span>Requiring packing slips to match sales orders before shipment</div>
+          <div class="opt" onclick="answerMC(this,'q2','D')"><span class="letter">D</span>Performing a three-way match before approving payments</div>
+        </div>
+        <div class="feedback" id="fb-q2"></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="q-block" id="q3">
+        <div class="q-meta"><span class="q-num">Q3</span><span class="q-chapter ttag tr">Ch. 14</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">A company ships goods to a customer but the invoice is never generated. This is an example of which revenue cycle threat?</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q3','A')"><span class="letter">A</span>Billing errors</div>
+          <div class="opt" onclick="answerMC(this,'q3','B')"><span class="letter">B</span>Uncollectible accounts</div>
+          <div class="opt" onclick="answerMC(this,'q3','C')"><span class="letter">C</span>Failure to bill</div>
+          <div class="opt" onclick="answerMC(this,'q3','D')"><span class="letter">D</span>Posting errors in AR</div>
+        </div>
+        <div class="feedback" id="fb-q3"></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="q-block" id="q4">
+        <div class="q-meta"><span class="q-num">Q4</span><span class="q-chapter ttag tr">Ch. 14</span><span class="q-type">fill-in-the-blank</span></div>
+        <div class="q-text">The document that a customer sends to a company to initiate a purchase is called a <span style="color:var(--ink-3)">___</span>, while the internal document created by the company in response is called a <span style="color:var(--ink-3)">___</span>.</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <select class="fib-select" id="fib-q4a">
+            <option value="">Select first blank...</option>
+            <option value="Sales Order">Sales Order</option>
+            <option value="Customer Purchase Order">Customer Purchase Order</option>
+            <option value="Packing Slip">Packing Slip</option>
+            <option value="Remittance Advice">Remittance Advice</option>
+          </select>
+          <select class="fib-select" id="fib-q4b">
+            <option value="">Select second blank...</option>
+            <option value="Sales Order">Sales Order</option>
+            <option value="Customer Purchase Order">Customer Purchase Order</option>
+            <option value="Bill of Lading">Bill of Lading</option>
+            <option value="Credit Memo">Credit Memo</option>
+          </select>
+        </div>
+        <button class="check-btn" onclick="checkFIB('q4',['Customer Purchase Order','Sales Order'])">Check Answer</button>
+        <div class="feedback" id="fb-q4"></div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="q-block" id="q5">
+        <div class="q-meta"><span class="q-num">Q5</span><span class="q-chapter ttag tr">Ch. 14</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">Which of the following is a control for the threat of shipping wrong goods to a customer?</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q5','A')"><span class="letter">A</span>Credit checks before accepting orders</div>
+          <div class="opt" onclick="answerMC(this,'q5','B')"><span class="letter">B</span>Lockbox system</div>
+          <div class="opt" onclick="answerMC(this,'q5','C')"><span class="letter">C</span>Reconciling packing slips to the approved sales order before shipment</div>
+          <div class="opt" onclick="answerMC(this,'q5','D')"><span class="letter">D</span>Monthly AR aging reports</div>
+        </div>
+        <div class="feedback" id="fb-q5"></div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="q-block" id="q6">
+        <div class="q-meta"><span class="q-num">Q6</span><span class="q-chapter ttag tb">Ch. 9</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">A company's HR manager accesses payroll records for employees outside their department and uses that information for personal gain. This is best described as:</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q6','A')"><span class="letter">A</span>A computer attack</div>
+          <div class="opt" onclick="answerMC(this,'q6','B')"><span class="letter">B</span>Computer abuse</div>
+          <div class="opt" onclick="answerMC(this,'q6','C')"><span class="letter">C</span>Social engineering</div>
+          <div class="opt" onclick="answerMC(this,'q6','D')"><span class="letter">D</span>A denial-of-service attack</div>
+        </div>
+        <div class="feedback" id="fb-q6"></div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="q-block" id="q7">
+        <div class="q-meta"><span class="q-num">Q7</span><span class="q-chapter ttag tb">Ch. 9</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">Which type of malware spreads across networks WITHOUT needing a host file?</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q7','A')"><span class="letter">A</span>Virus</div>
+          <div class="opt" onclick="answerMC(this,'q7','B')"><span class="letter">B</span>Trojan Horse</div>
+          <div class="opt" onclick="answerMC(this,'q7','C')"><span class="letter">C</span>Worm</div>
+          <div class="opt" onclick="answerMC(this,'q7','D')"><span class="letter">D</span>Spyware</div>
+        </div>
+        <div class="feedback" id="fb-q7"></div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="q-block" id="q8">
+        <div class="q-meta"><span class="q-num">Q8</span><span class="q-chapter ttag tb">Ch. 9</span><span class="q-type">fill-in-the-blank</span></div>
+        <div class="q-text">A hacker leaves infected USB drives in a company parking lot hoping employees will plug them in. This social engineering technique is called <span style="color:var(--ink-3)">___</span>.</div>
+        <div style="margin-bottom:8px;">
+          <select class="fib-select" id="fib-q8">
+            <option value="">Select answer...</option>
+            <option value="Baiting">Baiting</option>
+            <option value="Phishing">Phishing</option>
+            <option value="Pretexting">Pretexting</option>
+            <option value="Tailgating">Tailgating</option>
+          </select>
+        </div>
+        <button class="check-btn" onclick="checkFIBSingle('q8','Baiting')">Check Answer</button>
+        <div class="feedback" id="fb-q8"></div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="q-block" id="q9">
+        <div class="q-meta"><span class="q-num">Q9</span><span class="q-chapter ttag tb">Ch. 9</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">A company's files are encrypted and a message appears demanding cryptocurrency payment to restore access. This is:</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q9','A')"><span class="letter">A</span>A keylogger attack</div>
+          <div class="opt" onclick="answerMC(this,'q9','B')"><span class="letter">B</span>Spyware</div>
+          <div class="opt" onclick="answerMC(this,'q9','C')"><span class="letter">C</span>Ransomware</div>
+          <div class="opt" onclick="answerMC(this,'q9','D')"><span class="letter">D</span>A rootkit</div>
+        </div>
+        <div class="feedback" id="fb-q9"></div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="q-block" id="q10">
+        <div class="q-meta"><span class="q-num">Q10</span><span class="q-chapter ttag tb">Ch. 9</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">An attacker calls an employee pretending to be from the IT help desk and convinces them to reveal their password over the phone. This is an example of:</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q10','A')"><span class="letter">A</span>Tailgating</div>
+          <div class="opt" onclick="answerMC(this,'q10','B')"><span class="letter">B</span>Vishing</div>
+          <div class="opt" onclick="answerMC(this,'q10','C')"><span class="letter">C</span>Baiting</div>
+          <div class="opt" onclick="answerMC(this,'q10','D')"><span class="letter">D</span>Phishing</div>
+        </div>
+        <div class="feedback" id="fb-q10"></div>
+      </div>
+
+      <!-- Q11 -->
+      <div class="q-block" id="q11">
+        <div class="q-meta"><span class="q-num">Q11</span><span class="q-chapter ttag tb">Ch. 9</span><span class="q-type">fill-in-the-blank</span></div>
+        <div class="q-text">A <span style="color:var(--ink-3)">___</span> is malware that records every keystroke typed in order to capture passwords and credentials, while a <span style="color:var(--ink-3)">___</span> is a network of infected machines controlled remotely by an attacker.</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <select class="fib-select" id="fib-q11a">
+            <option value="">First blank...</option>
+            <option value="Keylogger">Keylogger</option>
+            <option value="Botnet">Botnet</option>
+            <option value="Spyware">Spyware</option>
+            <option value="Rootkit">Rootkit</option>
+          </select>
+          <select class="fib-select" id="fib-q11b">
+            <option value="">Second blank...</option>
+            <option value="Keylogger">Keylogger</option>
+            <option value="Botnet">Botnet</option>
+            <option value="Worm">Worm</option>
+            <option value="Ransomware">Ransomware</option>
+          </select>
+        </div>
+        <button class="check-btn" onclick="checkFIB('q11',['Keylogger','Botnet'])">Check Answer</button>
+        <div class="feedback" id="fb-q11"></div>
+      </div>
+
+      <!-- Q12 -->
+      <div class="q-block" id="q12">
+        <div class="q-meta"><span class="q-num">Q12</span><span class="q-chapter ttag tg">Ch. 11</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">Which of the five Trust Services principles is considered the FOUNDATION — without which the other four cannot be achieved?</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q12','A')"><span class="letter">A</span>Privacy</div>
+          <div class="opt" onclick="answerMC(this,'q12','B')"><span class="letter">B</span>Availability</div>
+          <div class="opt" onclick="answerMC(this,'q12','C')"><span class="letter">C</span>Processing Integrity</div>
+          <div class="opt" onclick="answerMC(this,'q12','D')"><span class="letter">D</span>Security</div>
+        </div>
+        <div class="feedback" id="fb-q12"></div>
+      </div>
+
+      <!-- Q13 -->
+      <div class="q-block" id="q13">
+        <div class="q-meta"><span class="q-num">Q13</span><span class="q-chapter ttag tg">Ch. 11</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">A hospital's patient medical records are leaked to the public. This is primarily a failure of which Trust Services principle?</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q13','A')"><span class="letter">A</span>Confidentiality</div>
+          <div class="opt" onclick="answerMC(this,'q13','B')"><span class="letter">B</span>Privacy</div>
+          <div class="opt" onclick="answerMC(this,'q13','C')"><span class="letter">C</span>Availability</div>
+          <div class="opt" onclick="answerMC(this,'q13','D')"><span class="letter">D</span>Processing Integrity</div>
+        </div>
+        <div class="feedback" id="fb-q13"></div>
+      </div>
+
+      <!-- Q14 -->
+      <div class="q-block" id="q14">
+        <div class="q-meta"><span class="q-num">Q14</span><span class="q-chapter ttag tg">Ch. 11</span><span class="q-type">fill-in-the-blank</span></div>
+        <div class="q-text">In the Time-Based Model of information security, the formula is P &gt; D + R. In this formula, P stands for <span style="color:var(--ink-3)">___</span> time, D stands for <span style="color:var(--ink-3)">___</span> time, and R stands for <span style="color:var(--ink-3)">___</span> time.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <select class="fib-select" id="fib-q14a" style="min-width:130px;">
+            <option value="">P = ___</option>
+            <option value="Penetration">Penetration</option>
+            <option value="Detection">Detection</option>
+            <option value="Response">Response</option>
+            <option value="Prevention">Prevention</option>
+          </select>
+          <select class="fib-select" id="fib-q14b" style="min-width:130px;">
+            <option value="">D = ___</option>
+            <option value="Penetration">Penetration</option>
+            <option value="Detection">Detection</option>
+            <option value="Response">Response</option>
+            <option value="Prevention">Prevention</option>
+          </select>
+          <select class="fib-select" id="fib-q14c" style="min-width:130px;">
+            <option value="">R = ___</option>
+            <option value="Penetration">Penetration</option>
+            <option value="Detection">Detection</option>
+            <option value="Response">Response</option>
+            <option value="Prevention">Prevention</option>
+          </select>
+        </div>
+        <button class="check-btn" onclick="checkFIB3('q14',['Penetration','Detection','Response'])">Check Answer</button>
+        <div class="feedback" id="fb-q14"></div>
+      </div>
+
+      <!-- Q15 -->
+      <div class="q-block" id="q15">
+        <div class="q-meta"><span class="q-num">Q15</span><span class="q-chapter ttag tg">Ch. 11</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">According to the Three Fundamentals of Information Security, which of the following statements is TRUE?</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q15','A')"><span class="letter">A</span>With the right technology, information security can be completely solved without management involvement</div>
+          <div class="opt" onclick="answerMC(this,'q15','B')"><span class="letter">B</span>Firewalls and antivirus software are the most important elements of a security program</div>
+          <div class="opt" onclick="answerMC(this,'q15','C')"><span class="letter">C</span>Security is a management issue, and people are the weakest link in any security system</div>
+          <div class="opt" onclick="answerMC(this,'q15','D')"><span class="letter">D</span>Detection and response time are irrelevant if protection is strong enough</div>
+        </div>
+        <div class="feedback" id="fb-q15"></div>
+      </div>
+
+      <!-- Q16 -->
+      <div class="q-block" id="q16">
+        <div class="q-meta"><span class="q-num">Q16</span><span class="q-chapter ttag ta">Ch. 15</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">The Three-Way Match in the expenditure cycle compares which three documents before approving a payment?</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q16','A')"><span class="letter">A</span>Sales Order, Packing Slip, Invoice</div>
+          <div class="opt" onclick="answerMC(this,'q16','B')"><span class="letter">B</span>Purchase Order, Receiving Report, Supplier Invoice</div>
+          <div class="opt" onclick="answerMC(this,'q16','C')"><span class="letter">C</span>Purchase Requisition, Purchase Order, Receiving Report</div>
+          <div class="opt" onclick="answerMC(this,'q16','D')"><span class="letter">D</span>Voucher, Check, Bank Statement</div>
+        </div>
+        <div class="feedback" id="fb-q16"></div>
+      </div>
+
+      <!-- Q17 -->
+      <div class="q-block" id="q17">
+        <div class="q-meta"><span class="q-num">Q17</span><span class="q-chapter ttag ta">Ch. 15</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">Why is a "blind" receiving report used in the expenditure cycle?</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q17','A')"><span class="letter">A</span>To prevent the receiving clerk from seeing the vendor's identity</div>
+          <div class="opt" onclick="answerMC(this,'q17','B')"><span class="letter">B</span>To force the receiving clerk to independently count quantities rather than confirming what was ordered</div>
+          <div class="opt" onclick="answerMC(this,'q17','C')"><span class="letter">C</span>To hide the cost of goods from the receiving department</div>
+          <div class="opt" onclick="answerMC(this,'q17','D')"><span class="letter">D</span>To speed up the receiving process by skipping verification</div>
+        </div>
+        <div class="feedback" id="fb-q17"></div>
+      </div>
+
+      <!-- Q18 -->
+      <div class="q-block" id="q18">
+        <div class="q-meta"><span class="q-num">Q18</span><span class="q-chapter ttag ta">Ch. 15</span><span class="q-type">fill-in-the-blank</span></div>
+        <div class="q-text">A buying agent who accepts personal gifts or payments from a vendor in exchange for directing business to that vendor is engaged in <span style="color:var(--ink-3)">___</span>. The control that helps prevent this is requiring <span style="color:var(--ink-3)">___</span> when selecting vendors.</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <select class="fib-select" id="fib-q18a">
+            <option value="">First blank...</option>
+            <option value="Kickbacks">Kickbacks</option>
+            <option value="Lapping">Lapping</option>
+            <option value="Kiting">Kiting</option>
+            <option value="Embezzlement">Embezzlement</option>
+          </select>
+          <select class="fib-select" id="fib-q18b">
+            <option value="">Second blank...</option>
+            <option value="Competitive bidding">Competitive bidding</option>
+            <option value="A lockbox">A lockbox</option>
+            <option value="Three-way match">Three-way match</option>
+            <option value="Positive pay">Positive pay</option>
+          </select>
+        </div>
+        <button class="check-btn" onclick="checkFIB('q18',['Kickbacks','Competitive bidding'])">Check Answer</button>
+        <div class="feedback" id="fb-q18"></div>
+      </div>
+
+      <!-- Q19 -->
+      <div class="q-block" id="q19">
+        <div class="q-meta"><span class="q-num">Q19</span><span class="q-chapter ttag ta">Ch. 15</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">Which expenditure cycle control prevents payment for goods that were never actually received?</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q19','A')"><span class="letter">A</span>Approved vendor list</div>
+          <div class="opt" onclick="answerMC(this,'q19','B')"><span class="letter">B</span>Purchase requisition system</div>
+          <div class="opt" onclick="answerMC(this,'q19','C')"><span class="letter">C</span>Three-way match (PO + receiving report + invoice)</div>
+          <div class="opt" onclick="answerMC(this,'q19','D')"><span class="letter">D</span>Competitive bidding requirement</div>
+        </div>
+        <div class="feedback" id="fb-q19"></div>
+      </div>
+
+      <!-- Q20 -->
+      <div class="q-block" id="q20">
+        <div class="q-meta"><span class="q-num">Q20</span><span class="q-chapter ttag tp">Ch. 4</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">In a relational database, a column in one table that references the primary key of another table is called a:</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q20','A')"><span class="letter">A</span>Schema</div>
+          <div class="opt" onclick="answerMC(this,'q20','B')"><span class="letter">B</span>Foreign key</div>
+          <div class="opt" onclick="answerMC(this,'q20','C')"><span class="letter">C</span>Data dictionary</div>
+          <div class="opt" onclick="answerMC(this,'q20','D')"><span class="letter">D</span>Tuple</div>
+        </div>
+        <div class="feedback" id="fb-q20"></div>
+      </div>
+
+      <!-- Q21 -->
+      <div class="q-block" id="q21">
+        <div class="q-meta"><span class="q-num">Q21</span><span class="q-chapter ttag tp">Ch. 4</span><span class="q-type">fill-in-the-blank</span></div>
+        <div class="q-text">A <span style="color:var(--ink-3)">___</span> defines every field in a database including its name, data type, and valid values. The structural blueprint that defines what tables exist and how they relate is called the <span style="color:var(--ink-3)">___</span>.</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <select class="fib-select" id="fib-q21a">
+            <option value="">First blank...</option>
+            <option value="Data dictionary">Data dictionary</option>
+            <option value="Schema">Schema</option>
+            <option value="DBMS">DBMS</option>
+            <option value="Physical view">Physical view</option>
+          </select>
+          <select class="fib-select" id="fib-q21b">
+            <option value="">Second blank...</option>
+            <option value="Data dictionary">Data dictionary</option>
+            <option value="Schema">Schema</option>
+            <option value="Logical view">Logical view</option>
+            <option value="DBMS">DBMS</option>
+          </select>
+        </div>
+        <button class="check-btn" onclick="checkFIB('q21',['Data dictionary','Schema'])">Check Answer</button>
+        <div class="feedback" id="fb-q21"></div>
+      </div>
+
+      <!-- Q22 -->
+      <div class="q-block" id="q22">
+        <div class="q-meta"><span class="q-num">Q22</span><span class="q-chapter ttag tp">Ch. 4</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">The primary advantage of a database system over a legacy file-based system is:</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q22','A')"><span class="letter">A</span>Each department controls its own copy of the data independently</div>
+          <div class="opt" onclick="answerMC(this,'q22','B')"><span class="letter">B</span>Data is stored in multiple locations for redundancy</div>
+          <div class="opt" onclick="answerMC(this,'q22','C')"><span class="letter">C</span>Centralized data eliminates redundancy and ensures consistency across the organization</div>
+          <div class="opt" onclick="answerMC(this,'q22','D')"><span class="letter">D</span>Programs must know the physical format of stored data to function</div>
+        </div>
+        <div class="feedback" id="fb-q22"></div>
+      </div>
+
+      <!-- Q23 -->
+      <div class="q-block" id="q23">
+        <div class="q-meta"><span class="q-num">Q23</span><span class="q-chapter ttag tp">Ch. 4</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">A salesperson can view customer names and order totals in the system but cannot see how the data is stored physically. The salesperson is working with the:</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q23','A')"><span class="letter">A</span>Physical view</div>
+          <div class="opt" onclick="answerMC(this,'q23','B')"><span class="letter">B</span>Schema</div>
+          <div class="opt" onclick="answerMC(this,'q23','C')"><span class="letter">C</span>Logical view</div>
+          <div class="opt" onclick="answerMC(this,'q23','D')"><span class="letter">D</span>Data dictionary</div>
+        </div>
+        <div class="feedback" id="fb-q23"></div>
+      </div>
+
+      <!-- Q24 -->
+      <div class="q-block" id="q24">
+        <div class="q-meta"><span class="q-num">Q24</span><span class="q-chapter ttag tb">Ch. 9</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">Social engineering attacks can achieve which type(s) of unauthorized access?</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q24','A')"><span class="letter">A</span>Physical access only (getting into a building)</div>
+          <div class="opt" onclick="answerMC(this,'q24','B')"><span class="letter">B</span>Logical access only (getting into a computer system)</div>
+          <div class="opt" onclick="answerMC(this,'q24','C')"><span class="letter">C</span>Both physical access AND logical access</div>
+          <div class="opt" onclick="answerMC(this,'q24','D')"><span class="letter">D</span>Neither — social engineering only extracts information, not access</div>
+        </div>
+        <div class="feedback" id="fb-q24"></div>
+      </div>
+
+      <!-- Q25 -->
+      <div class="q-block" id="q25">
+        <div class="q-meta"><span class="q-num">Q25</span><span class="q-chapter ttag tg">Ch. 11</span><span class="q-type">multiple choice</span></div>
+        <div class="q-text">A company's trade secrets and pricing strategy are leaked to a competitor by a disgruntled employee. This is primarily a failure of which Trust Services principle?</div>
+        <div class="options">
+          <div class="opt" onclick="answerMC(this,'q25','A')"><span class="letter">A</span>Privacy</div>
+          <div class="opt" onclick="answerMC(this,'q25','B')"><span class="letter">B</span>Availability</div>
+          <div class="opt" onclick="answerMC(this,'q25','C')"><span class="letter">C</span>Confidentiality</div>
+          <div class="opt" onclick="answerMC(this,'q25','D')"><span class="letter">D</span>Processing Integrity</div>
+        </div>
+        <div class="feedback" id="fb-q25"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <p style="text-align:center;font-size:11px;color:var(--ink-3);font-family:var(--mono);margin-top:24px;">AIS Final — Drew Lewis · Bryant University · Spring 2026</p>
+
+</div>
+
+<script>
+const answers = {
+  q1: 'B', q2: 'B', q3: 'C', q5: 'C',
+  q6: 'B', q7: 'C', q9: 'C', q10: 'B',
+  q12: 'D', q13: 'B', q15: 'C',
+  q16: 'B', q17: 'B', q19: 'C',
+  q20: 'B', q22: 'C', q23: 'C', q24: 'C', q25: 'C'
+};
+
+const explanations = {
+  q1: 'Lapping is the AR fraud scheme where stolen cash is covered by applying subsequent payments to earlier accounts. Skimming is taking cash before it\'s recorded. Kiting is a check fraud scheme. Tailgating is a social engineering technique.',
+  q2: 'The lockbox removes the employee from the cash flow entirely — payments go directly to the bank. Separating cash handling from AR recording (segregation of duties) ensures no single employee can steal and cover it up. The other options are controls for different processes.',
+  q3: 'Failure to bill means goods were shipped but no invoice was ever generated, creating a revenue leak. Billing errors would mean a wrong amount was billed. Uncollectible accounts means you billed but can\'t collect.',
+  q5: 'Reconciling the packing slip to the approved sales order before allowing shipment ensures the right items are sent. Credit checks are for uncollectible accounts risk. Lockbox is for cash collections. AR aging is for collection follow-up.',
+  q6: 'This is computer abuse because the HR manager has authorized access to the system — they\'re misusing it. A computer attack would involve someone breaking in without authorized access.',
+  q7: 'A worm self-replicates and spreads independently across networks without needing a host file. A virus requires a host file. A Trojan doesn\'t self-replicate. Spyware collects data silently.',
+  q9: 'Ransomware encrypts files and demands payment. A keylogger captures keystrokes. Spyware silently collects data. A rootkit hides malware from detection.',
+  q10: 'Vishing is voice phishing — using phone calls to extract credentials. Tailgating is physical. Baiting uses infected media. Phishing uses emails, not phone calls.',
+  q12: 'Security is explicitly identified as the foundation of the Trust Services Framework. Without security, you cannot ensure availability, processing integrity, confidentiality, or privacy.',
+  q13: 'Medical records are personal information about individuals — a Privacy violation. Confidentiality applies to business information like trade secrets. Privacy specifically covers personal/individual data.',
+  q15: 'The three fundamentals state: (1) security is a management problem, (2) people are the weakest link, (3) use the time-based model. Technology alone cannot solve security without management policy and human factors.',
+  q16: 'The Three-Way Match compares the Purchase Order (what you agreed to buy), Receiving Report (what you actually got), and Supplier Invoice (what the vendor claims you owe). All three must align before payment.',
+  q17: 'The blind receiving report intentionally omits the quantity ordered, forcing the receiving clerk to independently count what arrived. If the quantity was pre-filled, clerks might just confirm it without actually counting.',
+  q19: 'The three-way match is specifically designed to prevent payment for goods not received — the receiving report must confirm receipt before the invoice can be approved for payment.',
+  q20: 'A foreign key is a column containing the primary key value from another table, creating the relationship between tables. Schema is the blueprint. Data dictionary defines fields. Tuple is another word for row.',
+  q22: 'The primary advantage of databases is centralized storage that eliminates redundancy and ensures all departments work with consistent, up-to-date data. Legacy file systems had each department maintaining separate copies.',
+  q23: 'The logical view is what users and applications see — data presented in a useful format without exposing the physical storage details. The physical view is how data is actually stored on disk.',
+  q24: 'Social engineering can achieve both. Tailgating achieves physical access. Phishing/vishing/pretexting achieve logical access. The exam question specifically tests this — both types of access are valid outcomes.',
+  q25: 'Trade secrets and pricing strategy are business information, making this a Confidentiality failure. Privacy applies to personal information about individuals (like SSNs or medical records).'
+};
+
+let score = 0;
+let answered = {};
+const totalQ = 25;
+
+function answerMC(el, qid, chosen) {
+  if (answered[qid]) return;
+  answered[qid] = chosen;
+  const correct = answers[qid];
+  const opts = el.parentElement.querySelectorAll('.opt');
+  opts.forEach(o => {
+    o.classList.add('disabled');
+    if (o.querySelector('.letter').textContent === correct) o.classList.add('reveal');
+  });
+  const fb = document.getElementById('fb-' + qid);
+  if (chosen === correct) {
+    el.classList.add('correct');
+    score++;
+    fb.textContent = '✓ Correct. ' + (explanations[qid] || '');
+    fb.className = 'feedback show correct';
+  } else {
+    el.classList.add('wrong');
+    fb.textContent = '✗ Incorrect. ' + (explanations[qid] || '');
+    fb.className = 'feedback show wrong';
+  }
+  updateScore();
+}
+
+function checkFIB(qid, correctAnswers) {
+  if (answered[qid]) return;
+  const selects = [];
+  const letters = ['a','b','c'];
+  for (let i = 0; i < correctAnswers.length; i++) {
+    const s = document.getElementById('fib-' + qid + letters[i]);
+    if (!s) break;
+    selects.push(s);
+  }
+  let allCorrect = true;
+  selects.forEach((s, i) => {
+    s.disabled = true;
+    if (s.value === correctAnswers[i]) {
+      s.className = 'fib-select correct';
+    } else {
+      s.className = 'fib-select wrong';
+      allCorrect = false;
+    }
+  });
+  answered[qid] = true;
+  const fb = document.getElementById('fb-' + qid);
+  if (allCorrect) {
+    score++;
+    fb.textContent = '✓ Correct! ' + (explanations[qid] || '');
+    fb.className = 'feedback show correct';
+  } else {
+    const ans = correctAnswers.join(' / ');
+    fb.textContent = '✗ Incorrect. Correct answers: ' + ans + '. ' + (explanations[qid] || '');
+    fb.className = 'feedback show wrong';
+  }
+  document.querySelector('#' + qid + ' .check-btn').disabled = true;
+  updateScore();
+}
+
+function checkFIBSingle(qid, correct) {
+  checkFIB(qid, [correct]);
+}
+
+function checkFIB3(qid, correctAnswers) {
+  checkFIB(qid, correctAnswers);
+}
+
+function updateScore() {
+  const answeredCount = Object.keys(answered).length;
+  document.getElementById('score-display').textContent = score + ' / ' + totalQ;
+  const pct = answeredCount > 0 ? Math.round((score / answeredCount) * 100) : 0;
+  document.getElementById('score-pct').textContent = answeredCount + ' of ' + totalQ + ' answered · ' + pct + '% correct so far';
+}
+
+function resetQuiz() {
+  score = 0;
+  answered = {};
+  document.getElementById('score-display').textContent = '0 / 25';
+  document.getElementById('score-pct').textContent = 'Answer questions to see your score';
+  document.querySelectorAll('.opt').forEach(o => { o.className = 'opt'; });
+  document.querySelectorAll('.feedback').forEach(f => { f.className = 'feedback'; f.textContent = ''; });
+  document.querySelectorAll('.fib-select').forEach(s => { s.className = 'fib-select'; s.disabled = false; s.value = ''; });
+  document.querySelectorAll('.check-btn').forEach(b => { b.disabled = false; });
+}
+</script>
+</body>
+</html>
